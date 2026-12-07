@@ -2,62 +2,41 @@ package main
 
 import (
 	"fmt"
-	"math"
-	_ "strconv"
+	"errors"
+	// - "math"
+	// _ "strconv"
 )
 
-// import "net"
-
-type Person struct {
-	name string
-	age uint
-	f func() Person
+func add_a2ost[T int | float64 | string](a T,b T) T {
+	return a + b
 }
 
 
-type Shape interface {
-	getPerimeter() uint
-	getArea() uint
+func deferred_func(){
+	fmt.Println("deferred func executed")
+	r := recover()
+	if r == nil {
+		fmt.Println("No error")
+	}else {
+		fmt.Println(r)
+	}
 }
 
-func (t Triangle) getPerimeter() uint{
-	return  t.a + t.b + t.c
-}
-
-func (tri Triangle) getArea() uint{
-	s := tri.getPerimeter()
-	area := s * (s-tri.a) * (s-tri.b) * (s-tri.c)
-	a := math.Sqrt(float64(area))
-	return  uint(a)
-}
-type Triangle struct {
-	a uint
-	b uint
-	c uint
-}
-
-func sum(nums ...int) (x int) {
-
-	for _,v := range nums {
-		x += v
+func divide(a int,b int) (int,error) {
+	if b == 0{
+		return b,errors.New("Division by zero error")
 	}
 
-	return x
+	return  a / b , nil
 }
 
 
 func main() {
-	var s Shape = Triangle{1,2,3}
-	fmt.Println(s)
-	fmt.Println(s.getPerimeter())
-	fmt.Println(s.getArea())
-
-
+	r,e := divide(1,0)
+	fmt.Println(r,e)
+	defer deferred_func()
+	panic("Damn! here is an error")
+	fmt.Println("Success!")
 
 }
 
-func test(arr [2][2]int) [2][2]int {
-	fmt.Printf("%T \n",arr)
-	arr[1] = [2]int {900,100}
-	return arr
-}
