@@ -1,16 +1,29 @@
 package main
 
-import (
-	"fmt"
-	"errors"
-	// - "math"
-	// _ "strconv"
-)
+import ("errors"; "fmt"; "slices"; _ "math"; _ "strconv";)
 
-func add_a2ost[T int | float64 | string](a T,b T) T {
+type Number interface {
+	int | uint | float64 | float32
+}
+type String interface {
+	string
+}
+
+type GenericSlice[T any] []T;
+
+
+
+func add_a2ost[T Number | String](a T,b T) T {
 	return a + b
 }
 
+
+func getValues[K comparable,V any](mp map[K]V) (values []V) {
+	for _,v := range mp{
+		values = append(values, v)
+	}
+	return
+}
 
 func deferred_func(){
 	fmt.Println("deferred func executed")
@@ -32,11 +45,11 @@ func divide(a int,b int) (int,error) {
 
 
 func main() {
-	r,e := divide(1,0)
-	fmt.Println(r,e)
-	defer deferred_func()
-	panic("Damn! here is an error")
-	fmt.Println("Success!")
+	str := add_a2ost("ball","ers")
+	fmt.Println(str,"result")
 
+	sli := (getValues(map[string]int{"a":5,"z":0}))
+	slices.Sort(sli)
+	fmt.Println(sli,"sli")
 }
 
